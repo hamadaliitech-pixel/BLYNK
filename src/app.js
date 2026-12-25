@@ -1,4 +1,3 @@
-
 cat > src/app.js <<'EOF'
 const express = require("express");
 const cookieParser = require("cookie-parser");
@@ -49,4 +48,3 @@ app.use("/api/profile", profileRoutes);
 app.use("/api/search", searchRoutes);
 
 module.exports = app;
-EOF
