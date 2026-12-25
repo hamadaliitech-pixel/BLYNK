@@ -1,7 +1,24 @@
 
+cat > src/app.js <<'EOF'
+const express = require("express");
+const cookieParser = require("cookie-parser");
+const cors = require("cors");
+
+const folderRouter = require("./routes/App.routes.js");
+const AuthRouter = require("./routes/auth.routes.js");
+const categoryRoutes = require("./routes/Category.routes.js");
+const bookmarkRoutes = require("./routes/Bookmark.routes.js");
+const checkRoutes = require("./routes/check.routes.js");
+const profileRoutes = require("./routes/profile.routes.js");
+const searchRoutes = require("./routes/Search.routes.js");
+
+require("dotenv").config();
+
+const app = express();
+
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://YOUR-VERCEL-DOMAIN.vercel.app",
+  "https://lynk20.vercel.app",
 ];
 
 app.use(
@@ -18,3 +35,18 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+
+app.use("/api/auth", AuthRouter);
+app.use("/api/folder", folderRouter);
+app.use("/api/folder/category", categoryRoutes);
+app.use("/api/bookmarks", bookmarkRoutes);
+app.use("/api/check", checkRoutes);
+app.use("/api/profile", profileRoutes);
+app.use("/api/search", searchRoutes);
+
+module.exports = app;
+EOF
