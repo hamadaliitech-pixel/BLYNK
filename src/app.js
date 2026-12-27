@@ -17,6 +17,7 @@ const app = express();
 const allowedOrigins = [
   "http://localhost:5173",
   "https://lynk20.vercel.app",
+  "https://lynk2.vercel.app",
 ];
 
 app.use(
