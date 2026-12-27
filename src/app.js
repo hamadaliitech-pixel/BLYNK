@@ -14,6 +14,14 @@ require("dotenv").config();
 
 const app = express();
 
+app.get("/api/status", (req, res) => {
+  res.json({
+    status: "online",
+    message: "LYNK backend is reachable",
+    port: process.env.PORT
+  });
+});
+
 const allowedOrigins = [
   "http://localhost:5173",
   "https://lynk20.vercel.app",
